@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="520" viewBox="0 0 1160 520" role="img" aria-labelledby="title desc">
+  <title id="title">HydroPi training and on-device inference</title>
+  <desc id="desc">A PyTorch model is trained in Colab and compiled into ESP32 firmware. The browser sends RGB data to the classifier and six reservoir readings to the fuzzy controller. The result is a simulated volume or a hold reason.</desc>
+  <defs>
+    <marker id="arr" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 8 4 0 8Z" fill="#81deba"/></marker>
+    <style>
+      text {font-family:Arial,Helvetica,sans-serif;fill:#f0fff9}
+      .eyebrow {font-size:16px;letter-spacing:2px;font-weight:700;fill:#94e2c7}
+      .head {font-size:24px;font-weight:700}
+      .body {font-size:19px;fill:#c8dfda}
+      .mono {font:18px Consolas,monospace;fill:#c5dcd7}
+      .num {font-size:43px;font-weight:700;fill:#c9fc87}
+      .card {fill:#143632;stroke:#32635b;stroke-width:1.5}
+      .arrow {stroke:#81deba;stroke-width:2.5;fill:none;marker-end:url(#arr)}
+    </style>
+  </defs>
+  <rect width="1160" height="520" fill="#092322" rx="20"/>
+  <g transform="translate(34 28)" stroke="#bdf483" fill="none" stroke-width="2.5" stroke-linecap="round">
+    <path d="M5 19C0 3 16 5 25 0C26 16 21 21 5 19ZM1 25 18 8"/>
+  </g>
+  <text x="76" y="48" class="eyebrow">HYDROPI   /   TRAINING IN COLAB</text>
+  <text x="1124" y="48" class="mono" text-anchor="end">615 labelled images</text>
+  <rect x="32" y="70" width="302" height="88" class="card" rx="12"/>
+  <text x="53" y="105" class="head">Lettuce dataset</text>
+  <text x="53" y="135" class="body">558 train · 40 valid · 17 test</text>
+  <path class="arrow" d="M335 114H391"/>
+  <rect x="400" y="70" width="371" height="88" class="card" rx="12"/>
+  <text x="422" y="105" class="head">PyTorch CNN</text>
+  <text x="422" y="135" class="body">35 epochs · AdamW · INT8 export</text>
+  <path class="arrow" d="M772 114H822"/>
+  <rect x="831" y="70" width="297" height="88" class="card" rx="12"/>
+  <text x="852" y="105" class="head">model_data.h</text>
+  <text x="852" y="135" class="body">Compile into firmware</text>
+  <path class="arrow" d="M980 159V179H706V236"/>
+  <path d="M32 196H1128" stroke="#31615a" stroke-dasharray="4 6"/>
+  <text x="33" y="228" class="eyebrow">BROWSER</text>
+  <text x="401" y="228" class="eyebrow">ESP32   /   LOCAL WI-FI</text>
+  <text x="832" y="228" class="eyebrow">EXAMPLE RESPONSE</text>
+  <rect x="32" y="246" width="302" height="99" class="card" rx="12"/>
+  <text x="53" y="282" class="head">Leaf photograph</text>
+  <text x="53" y="317" class="body">64 × 64 RGB · 12,288 bytes</text>
+  <path class="arrow" d="M335 296H391"/>
+  <rect x="400" y="246" width="371" height="99" class="card" rx="12"/>
+  <text x="422" y="282" class="head">Classify the image</text>
+  <text x="422" y="317" class="body">N · P · K · FN and confidence</text>
+  <path class="arrow" d="M582 346V374"/>
+  <rect x="32" y="383" width="302" height="104" class="card" rx="12"/>
+  <text x="53" y="420" class="head">Six manual inputs</text>
+  <text x="53" y="448" class="body">EC, pH, water temperature,</text>
+  <text x="53" y="472" class="body">TDS, level and elapsed time</text>
+  <path class="arrow" d="M335 434H391"/>
+  <rect x="400" y="383" width="371" height="104" class="card" rx="12"/>
+  <text x="422" y="422" class="head">Check limits and blend rules</text>
+  <text x="422" y="458" class="body">Return a hold reason or demand</text>
+  <path class="arrow" d="M772 434H822"/>
+  <rect x="831" y="246" width="297" height="241" rx="12" fill="#203d2a" stroke="#74ad6d" stroke-width="1.5"/>
+  <text x="854" y="286" class="body">N · EC 0.71 mS/cm</text>
+  <text x="854" y="331" class="head">67% demand</text>
+  <text x="852" y="388" class="num">13.40 mL</text>
+  <path d="M854 411H1106" stroke="#638565"/>
+  <text x="854" y="442" class="eyebrow" style="fill:#c9fc87">SIMULATION ONLY</text>
+  <text x="854" y="470" class="mono">pump_enabled = false</text>
+</svg>
