@@ -1,6 +1,7 @@
 #pragma once
 
 #include <math.h>
+#include <float.h>
 
 // HydroPi simulation. These six values come from the web form.
 // All thresholds and stock response values below are prototype assumptions.
@@ -86,7 +87,12 @@ static inline Result decide(const Sensors &s, int cls, float confidence) {
 
     // On the selected meter scale, expected TDS = 500 * EC.
     // Allow the larger of 75 ppm and 15 percent of expected TDS.
-    if (fabsf(s.tds - 500 * s.ec) > fmaxf(75, .15f * 500 * s.ec)) {
+    // Allow floating-point roundoff at equality. For EC 1.4 and TDS 805,
+    // a fused multiply-subtract can yield 105.000015 instead of 105 ppm.
+    const float expected = 500.0f * s.ec;
+    const float tolerance = fmaxf(75.0f, .15f * expected);
+    const float roundoff = 2.0f * FLT_EPSILON * fmaxf(expected, s.tds);
+    if (fabsf(s.tds - expected) > tolerance + roundoff) {
         r.status = "EC_TDS_MISMATCH";
         return r;
     }
