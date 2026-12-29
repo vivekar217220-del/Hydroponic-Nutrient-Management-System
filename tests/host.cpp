@@ -28,7 +28,11 @@ static void checkDemo(int label, float score) {
 
 static void checkHold(const char* expected, Sensors s, int label = 0, float score = 1) {
     Result r = decide(s, label, score);
-    require(!std::strcmp(r.status, expected), expected);
+    if (std::strcmp(r.status, expected) != 0) {
+        std::fprintf(stderr, "Expected %s, got %s (EC %.8g, TDS %.8g)\n",
+                     expected, r.status, s.ec, s.tds);
+        std::exit(EXIT_FAILURE);
+    }
     require(r.ml == 0 && r.demand == 0, "hold must have zero output");
 }
 
@@ -57,7 +61,15 @@ static void checkController() {
     checkHold("IMAGE_REVIEW", demo, 4, 1);
     checkHold("IMAGE_REVIEW", demo, 0, 0.749f);
     checkHold("CHECK_NUTRIENT_BALANCE", {1.2f, 6.5f, 26, 600, 25, 15});
+    // Keep the decimal boundary case that exposed compiler-dependent rounding.
     checkHold("EC_IN_RANGE", {1.4f, 6.5f, 26, 805, 25, 15}, 3);
+    checkHold("EC_TDS_MISMATCH", {1.4f, 6.5f, 26, 805.01f, 25, 15}, 3);
+    // Use exactly representable floats for the inclusive 15% limit.
+    // 1.5 * 500 = 750 ppm, so the allowed interval is [637.5, 862.5].
+    checkHold("EC_IN_RANGE", {1.5f, 6.5f, 26, 862.5f, 25, 15}, 3);
+    checkHold("EC_IN_RANGE", {1.5f, 6.5f, 26, 637.5f, 25, 15}, 3);
+    checkHold("EC_TDS_MISMATCH", {1.5f, 6.5f, 26, 863, 25, 15}, 3);
+    checkHold("EC_TDS_MISMATCH", {1.5f, 6.5f, 26, 637, 25, 15}, 3);
 
     // At the inclusive limits the simulated calculation must still run.
     require(closeTo(decide({0.5f, 6, 18, 325, 25, 15}, 0, 1).ml, 20), "maximum");
