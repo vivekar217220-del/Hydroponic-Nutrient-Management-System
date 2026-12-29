@@ -1,0 +1,22 @@
+# Local build output & Python environments
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+build/
+.pio/
+*.elf
+*.bin
+*.map
+*.hex
+*.pt
+hydropi_export/
+hydropi_logs/
+
+# Local settings
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
