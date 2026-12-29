@@ -15,8 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: python -m pip install "Pillow>=9.1"
@@ -31,7 +31,7 @@ jobs:
       INDEX: https://espressif.github.io/arduino-esp32/package_esp32_index.json
       SKETCH: firmware/HydroPi_TinyML
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: arduino/setup-arduino-cli@v2
       - name: Install Arduino-ESP32 3.3.11
         run: |
